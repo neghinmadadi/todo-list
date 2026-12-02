@@ -33,7 +33,7 @@ export const initialTodoState = {
     filterError: '',
     isTodoListLoading: false,
     sortBy: 'createdAt',
-    sortDirection: 'decs',
+    sortDirection: 'desc',
     filterTerm: '',
     dataVersion: 0
 };
@@ -51,27 +51,38 @@ export function todoReducer(state, action) {
             };
             // console.log('Next State: ', nextState);
             return nextState;
-        };
+        }
         case TODO_ACTIONS.FETCH_SUCCESS: {
             const nextState = {
                 ...state,
                 isTodoListLoading: false,
-                todoList: action.playload,
+                todoList: action.payload.todos,
                 filterError: '',
             }
             // console.log('Next State: ', nextState);
             return nextState;
-        };
+        }
         case TODO_ACTIONS.FETCH_ERROR: {
             const nextState = {
                 ...state,
                 isTodoListLoading: false,
-                error: action.playload.errorMessage,
-                filterError: action.playload.filterErrorMessage,
-            }
+                error: (action.payload.isFilterError ? '' : action.payload.message),
+                filterError: (action.payload.isFilterError ? action.payload.message : '')
+            };
             console.log('Next State: ', nextState);
             return nextState;
-        };
+        }
+        case TODO_ACTIONS.RESET_FILTERS: {
+            const nextState = {
+                ...state,
+                sortBy: initialTodoState.sortBy,
+                sortDirection: initialTodoState.sortDirection,
+                filterTerm: initialTodoState.filterTerm,
+                filterError: initialTodoState.filterError,
+            };
+            console.log('Next State reset filters: ', nextState);
+            return nextState;
+        }
         default:
             throw new Error(`Unknown action type: ${action.type}`);
     }

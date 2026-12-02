@@ -63,7 +63,7 @@ function TodosPage({token}) {
                     const fetchedTodos = data.tasks.map(({id, title, isCompleted}) => ({id, title, isCompleted}));
                     dispatch({
                         type: TODO_ACTIONS.FETCH_SUCCESS,
-                        playload: {fetchedTodos},
+                        payload: {todos: fetchedTodos},
                     });
                     setTodoList(fetchedTodos);
                     setFilterError('');
@@ -73,17 +73,17 @@ function TodosPage({token}) {
                     throw new Error(`Failed to fetch todos: ${response.status}`);
                 }
             } catch(error) {
+                const isFilterError = (debouncedFilterTerm !== '' || sortBy !== 'createdAt' || sortDirection !== 'desc');
+                dispatch({
+                    type: TODO_ACTIONS.FETCH_ERROR,
+                    payload: {
+                        message: (isFilterError ? `Error filtering/sorting todos: ${error.message}` : `Error fetching todos: ${error.message}`),
+                        isFilterError,
+                    }
+                });
                 if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc') {
-                    dispatch({
-                        type: TODO_ACTIONS.FETCH_ERROR,
-                        playload: {errorMessage: '', filterErrorMessage: `Error filtering/sorting todos: ${error.message}`},
-                    });
                     setFilterError(`Error filtering/sorting todos: ${error.message}`);
                 } else {
-                    dispatch({
-                        type: TODO_ACTIONS.FETCH_ERROR,
-                        playload: {errorMessage: `Error fetching todos: ${error.message}`, filterErrorMessage: ''},
-                    });
                     setError(`Error fetching todos: ${error.message}`);
                 }
             } finally {
@@ -98,6 +98,7 @@ function TodosPage({token}) {
 
     // create a function to reset all the filters
     const handleResetFilters = () => {
+        dispatch({type: TODO_ACTIONS.RESET_FILTERS,});
         setFilterTerm('');
         setSortBy('createdAt');
         setSortDirection('desc');
