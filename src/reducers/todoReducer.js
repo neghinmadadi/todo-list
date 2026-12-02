@@ -42,6 +42,7 @@ export function todoReducer(state, action) {
     console.log('Dispatched: ', action);
     console.log('Previous State: ', state);
     switch(action.type) {
+        // ********************* FETCH_TODO_* cases
         case TODO_ACTIONS.FETCH_START: {
             const nextState = {
                 ...state,
@@ -69,9 +70,38 @@ export function todoReducer(state, action) {
                 error: (action.payload.isFilterError ? '' : action.payload.message),
                 filterError: (action.payload.isFilterError ? action.payload.message : '')
             };
+            // console.log('Next State: ', nextState);
+            return nextState;
+        }
+
+        // ********************* ADD_TODO_* cases
+        case TODO_ACTIONS.ADD_TODO_START: {
+            const newTodo = {
+                id: Date.now(),
+                title: action.payload.todoTitle,
+                isCompleted: false
+            }
+            const nextState = {
+                ...state,
+                error: '',
+                todoList: [newTodo, ...state.todoList],
+            }
             console.log('Next State: ', nextState);
             return nextState;
         }
+        case TODO_ACTIONS.ADD_TODO_SUCCESS: {
+            const nextState = {
+                
+            }
+            return nextState;
+        }
+        case TODO_ACTIONS.ADD_TODO_ERROR: {
+            const nextState = {
+                
+            }
+            return nextState;
+        }
+
         case TODO_ACTIONS.RESET_FILTERS: {
             const nextState = {
                 ...state,

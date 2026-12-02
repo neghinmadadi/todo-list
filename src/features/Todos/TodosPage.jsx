@@ -117,7 +117,6 @@ function TodosPage({token}) {
 
     async function addTodo(todoTitle) {
         setError('');
-
         const newTodo = {
             id: Date.now(),
             title: todoTitle,
@@ -125,6 +124,10 @@ function TodosPage({token}) {
         }
         // update todoList
         setTodoList(previous => [newTodo, ...previous]);
+        dispatch({
+            type: TODO_ACTIONS.ADD_TODO_START,
+            payload: {todoTitle}
+        });
 
         try {
             const response = await fetch('/api/tasks', {
