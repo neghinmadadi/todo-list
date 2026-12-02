@@ -38,4 +38,22 @@ export const initialTodoState = {
     dataVersion: 0
 };
 
+export function todoReducer(state, action) {
+    console.log('Dispatched: ', action);
+    console.log('Previous State: ', state);
+    switch(action.type) {
+        case TODO_ACTIONS.FETCH_START: {
+            const nextState = {
+                ...state,
+                isTodoListLoading: true,
+                error: '',
+                filterError: '',
+            };
+            console.log('Next State: ', nextState);
+            return nextState
+        }
+        default:
+            throw new Error(`Unknown action type: ${action.type}`);
+    }
+}
 

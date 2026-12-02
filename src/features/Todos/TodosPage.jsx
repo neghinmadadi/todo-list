@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useReducer, useState } from 'react';
 import TodoList from './TodoList/TodoList.jsx';
 import TodoForm from './TodoForm.jsx';
 import SortBy from '../../shared/SortBy.jsx';
 import useDebounce from '../../utils/useDebounce.js';
 import FilterInput from '../../shared/FilterInput.jsx';
+
+import { TODO_ACTIONS, initialTodoState, todoReducer } from '../../reducers/todoReducer.js';
 
 function TodosPage({token}) {
 
@@ -21,11 +23,13 @@ function TodosPage({token}) {
 
     const [filterError, setFilterError] = useState('');
 
+    const [state, dispatch] = useReducer(todoReducer, initialTodoState);
 
     useEffect(() => {
         async function fetchTodos() {
-            setIsTodoListLoading(true);
-            setError('');
+            // setIsTodoListLoading(true);
+            // setError('');
+            dispatch({type: TODO_ACTIONS.FETCH_START});
 
             try {
                 const paramsObject = {
