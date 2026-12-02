@@ -49,9 +49,18 @@ export function todoReducer(state, action) {
                 error: '',
                 filterError: '',
             };
+            // console.log('Next State: ', nextState);
+            return nextState;
+        };
+        case TODO_ACTIONS.FETCH_SUCCESS: {
+            const nextState = {
+                ...state,
+                todoList: action.playload,
+                filterError: '',
+            }
             console.log('Next State: ', nextState);
-            return nextState
-        }
+            return nextState;
+        };
         default:
             throw new Error(`Unknown action type: ${action.type}`);
     }

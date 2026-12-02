@@ -24,6 +24,16 @@ function TodosPage({token}) {
     const [filterError, setFilterError] = useState('');
 
     const [state, dispatch] = useReducer(todoReducer, initialTodoState);
+    // const {
+    //     todoList,
+    //     error,
+    //     filterError,
+    //     isTodoListLoading,
+    //     sortBy,
+    //     sortDirection,
+    //     filterTerm,
+    //     dataVersion,
+    // } = state;
 
     useEffect(() => {
         async function fetchTodos() {
@@ -51,6 +61,10 @@ function TodosPage({token}) {
                 if (response.ok) {
                     const data = await response.json();
                     const fetchedTodos = data.tasks.map(({id, title, isCompleted}) => ({id, title, isCompleted}));
+                    dispatch({
+                        type: TODO_ACTIONS.FETCH_SUCCESS,
+                        playload: {fetchedTodos},
+                    });
                     setTodoList(fetchedTodos);
                     setFilterError('');
                 } else if (response.status === 401) {
