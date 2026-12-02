@@ -37,8 +37,8 @@ function TodosPage({token}) {
 
     useEffect(() => {
         async function fetchTodos() {
-            // setIsTodoListLoading(true);
-            // setError('');
+            setIsTodoListLoading(true);
+            setError('');
             dispatch({type: TODO_ACTIONS.FETCH_START});
 
             try {
@@ -74,8 +74,16 @@ function TodosPage({token}) {
                 }
             } catch(error) {
                 if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc') {
+                    dispatch({
+                        type: TODO_ACTIONS.FETCH_ERROR,
+                        playload: {errorMessage: '', filterErrorMessage: `Error filtering/sorting todos: ${error.message}`},
+                    });
                     setFilterError(`Error filtering/sorting todos: ${error.message}`);
                 } else {
+                    dispatch({
+                        type: TODO_ACTIONS.FETCH_ERROR,
+                        playload: {errorMessage: `Error fetching todos: ${error.message}`, filterErrorMessage: ''},
+                    });
                     setError(`Error fetching todos: ${error.message}`);
                 }
             } finally {

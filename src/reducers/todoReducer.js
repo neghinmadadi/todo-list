@@ -55,8 +55,19 @@ export function todoReducer(state, action) {
         case TODO_ACTIONS.FETCH_SUCCESS: {
             const nextState = {
                 ...state,
+                isTodoListLoading: false,
                 todoList: action.playload,
                 filterError: '',
+            }
+            // console.log('Next State: ', nextState);
+            return nextState;
+        };
+        case TODO_ACTIONS.FETCH_ERROR: {
+            const nextState = {
+                ...state,
+                isTodoListLoading: false,
+                error: action.playload.errorMessage,
+                filterError: action.playload.filterErrorMessage,
             }
             console.log('Next State: ', nextState);
             return nextState;
