@@ -145,6 +145,14 @@ function TodosPage({token}) {
                 setTodoList(previous => (previous.map(todo => todo.id === newTodo.id ? {id, title, isCompleted} : todo)));
                 invalidateCache();
 
+                dispatch({
+                    type: TODO_ACTIONS.ADD_TODO_SUCCESS,
+                    payload: {
+                        id,
+                        title,
+                        isCompleted,
+                    }
+                });
             } else {
                 throw new Error(`Failed to add the new todo: ${response.status}`);
             }
