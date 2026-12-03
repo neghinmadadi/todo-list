@@ -136,6 +136,33 @@ export function todoReducer(state, action) {
             return nextState;
         }
 
+        // ********************* UPDATE_TODO_* cases
+        case TODO_ACTIONS.UPDATE_TODO_START: {
+            const nextState = {
+                ...state,
+                error: '',
+                todoList: state.todoList.map(todo => todo.id === action.payload.editedTodo.id ? action.payload.editedTodo : todo),
+            };
+            console.log('Next State: ', nextState);
+            return nextState;
+        }
+        case TODO_ACTIONS.UPDATE_TODO_SUCCESS: {
+            const nextState = {
+                ...state,
+                
+            }
+            // console.log('Next State: ', nextState);
+            return nextState;
+        }
+        case TODO_ACTIONS.UPDATE_TODO_ERROR: {
+            const nextState = {
+                ...state,
+                
+            }
+            console.log('Next State: ', nextState);
+            return nextState;
+        }
+
         case TODO_ACTIONS.RESET_FILTERS: {
             const nextState = {
                 ...state,

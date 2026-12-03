@@ -223,6 +223,11 @@ function TodosPage({token}) {
         // Optimistically update todoList
         setTodoList(previous => previous.map(todo => todo.id === editedTodo.id ? editedTodo : todo));
 
+        dispatch({
+            type: TODO_ACTIONS.UPDATE_TODO_START,
+            payload: {editedTodo}
+        });
+
         try {
             const response = await fetch(`/api/tasks/${editedTodo.id}`, {
                 method: 'PATCH',
