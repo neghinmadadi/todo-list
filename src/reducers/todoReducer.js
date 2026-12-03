@@ -40,8 +40,6 @@ export const initialTodoState = {
 };
 
 export function todoReducer(state, action) {
-    console.log('Dispatched: ', action);
-    console.log('Previous State: ', state);
     switch(action.type) {
         // ********************* FETCH_TODO_* cases
         case TODO_ACTIONS.FETCH_START: {
@@ -51,7 +49,7 @@ export function todoReducer(state, action) {
                 error: '',
                 filterError: '',
             };
-            // console.log('Next State: ', nextState);
+
             return nextState;
         }
         case TODO_ACTIONS.FETCH_SUCCESS: {
@@ -61,7 +59,7 @@ export function todoReducer(state, action) {
                 todoList: action.payload.todos,
                 filterError: '',
             }
-            // console.log('Next State: ', nextState);
+
             return nextState;
         }
         case TODO_ACTIONS.FETCH_ERROR: {
@@ -71,7 +69,6 @@ export function todoReducer(state, action) {
                 error: (action.payload.isFilterError ? '' : action.payload.message),
                 filterError: (action.payload.isFilterError ? action.payload.message : '')
             };
-            // console.log('Next State: ', nextState);
             return nextState;
         }
 
@@ -87,7 +84,6 @@ export function todoReducer(state, action) {
                 error: '',
                 todoList: [newTodo, ...state.todoList],
             }
-            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.ADD_TODO_SUCCESS: {
@@ -96,7 +92,6 @@ export function todoReducer(state, action) {
                 todoList: state.todoList.map(todo => todo.id === action.payload.tempId ? action.payload.verifiedTodo : todo),
                 dataVersion: state.dataVersion + 1,
             }
-            // console.log('SUCCESS Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.ADD_TODO_ERROR: {
@@ -105,7 +100,6 @@ export function todoReducer(state, action) {
                 error: action.payload.message,
                 todoList: state.todoList.filter(todo => todo.id !== action.payload.tempId),
             }
-            // console.log('Next State: ', nextState);
             return nextState;
         }
 
@@ -116,7 +110,6 @@ export function todoReducer(state, action) {
                 error: '',
                 todoList: state.todoList.map(todo => todo.id === action.payload.id ? {...todo, isCompleted: true} : todo),
             };
-            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.COMPLETE_TODO_SUCCESS: {
@@ -124,7 +117,6 @@ export function todoReducer(state, action) {
                 ...state,
                 dataVersion: state.dataVersion + 1,
             }
-            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.COMPLETE_TODO_ERROR: {
@@ -133,7 +125,6 @@ export function todoReducer(state, action) {
                 todoList: state.todoList.map(todo => todo.id === action.payload.id ? action.payload.previousTodo : todo),
                 error: action.payload.message
             }
-            console.log('Next State: ', nextState);
             return nextState;
         }
 
@@ -144,7 +135,6 @@ export function todoReducer(state, action) {
                 error: '',
                 todoList: state.todoList.map(todo => todo.id === action.payload.editedTodo.id ? action.payload.editedTodo : todo),
             };
-            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.UPDATE_TODO_SUCCESS: {
@@ -152,7 +142,6 @@ export function todoReducer(state, action) {
                 ...state,
                 dataVersion: state.dataVersion + 1
             }
-            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.UPDATE_TODO_ERROR: {
@@ -161,7 +150,7 @@ export function todoReducer(state, action) {
                 todoList: state.todoList.map(todo => todo.id === action.payload.originalTodo.id ? {...todo, title: action.payload.originalTodo.title} : todo),
                 error: action.payload.message
             }
-            console.log('Next State: ', nextState);
+
             return nextState;
         }
 
