@@ -203,6 +203,14 @@ function TodosPage({token}) {
                 invalidateCache();
             }
         } catch(error) {
+            dispatch({
+                type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
+                payload: {
+                    id,
+                    previousTodo,
+                    message: `Error: ${error.name} | ${error.message}`,
+                }
+            });
             setTodoList(previous => (previous.map(todo => todo.id === id ? previousTodo : todo)));
             setError(`Error: ${error.name} | ${error.message}`);
         }

@@ -95,7 +95,7 @@ export function todoReducer(state, action) {
                 todoList: state.todoList.map(todo => todo.id === action.payload.tempId ? action.payload.verifiedTodo : todo),
                 dataVersion: state.dataVersion + 1,
             }
-            console.log('SUCCESS Next State: ', nextState);
+            // console.log('SUCCESS Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.ADD_TODO_ERROR: {
@@ -104,7 +104,7 @@ export function todoReducer(state, action) {
                 error: action.payload.message,
                 todoList: state.todoList.filter(todo => todo.id !== action.payload.tempId),
             }
-            console.log('Next State: ', nextState);
+            // console.log('Next State: ', nextState);
             return nextState;
         }
 
@@ -123,12 +123,14 @@ export function todoReducer(state, action) {
                 ...state,
                 dataVersion: state.dataVersion + 1,
             }
-            console.log('Next State: ', nextState);
+            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.COMPLETE_TODO_ERROR: {
             const nextState = {
-
+                ...state,
+                todoList: state.todoList.map(todo => todo.id === action.payload.id ? action.payload.previousTodo : todo),
+                error: action.payload.message
             }
             console.log('Next State: ', nextState);
             return nextState;
