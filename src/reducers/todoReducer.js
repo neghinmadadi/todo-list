@@ -143,15 +143,15 @@ export function todoReducer(state, action) {
                 error: '',
                 todoList: state.todoList.map(todo => todo.id === action.payload.editedTodo.id ? action.payload.editedTodo : todo),
             };
-            console.log('Next State: ', nextState);
+            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.UPDATE_TODO_SUCCESS: {
             const nextState = {
                 ...state,
-                
+                dataVersion: state.dataVersion + 1
             }
-            // console.log('Next State: ', nextState);
+            console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.UPDATE_TODO_ERROR: {

@@ -241,6 +241,9 @@ function TodosPage({token}) {
             if (!response.ok) {
                 throw new Error(`Failed to edit the task: ${response.status}`);
             } else {
+                dispatch({
+                    type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
+                });
                 invalidateCache();
             }
         } catch(error) {
