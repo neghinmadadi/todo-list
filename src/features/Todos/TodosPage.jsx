@@ -144,8 +144,7 @@ function TodosPage({token}) {
                 // create the verified todo
                 // const {id, title, isCompleted} = await response.json();
                 const verifiedTodo = await response.json();
-                console.log('verifiedTodo: ', verifiedTodo);
-                console.log(`verifiedTodo: ${verifiedTodo.id} ${verifiedTodo.title} ${verifiedTodo.isCompleted}`);
+    
                 setTodoList(previous => (previous.map(todo => todo.id === tempTodo.id ? verifiedTodo : todo)));
                 invalidateCache();
 
@@ -179,7 +178,12 @@ function TodosPage({token}) {
         const previousTodo = todoList.find(todo => todo.id === id);
         // optimistically update the todo as completed in the list
         setTodoList(previous => previous.map(todo => todo.id === id ? {...todo, isCompleted: true} : todo));
-        
+
+        dispatch({
+            type: TODO_ACTIONS.COMPLETE_TODO_START,
+            payload: {id}
+        });
+
         try {
             const response = await fetch(`/api/tasks/${id}`, {
                 method: 'PATCH',

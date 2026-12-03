@@ -108,6 +108,31 @@ export function todoReducer(state, action) {
             return nextState;
         }
 
+        // ********************* COMPLETE_TODO_* cases
+        case TODO_ACTIONS.COMPLETE_TODO_START: {
+            const nextState = {
+                ...state,
+                error: '',
+                todoList: state.todoList.map(todo => todo.id === action.payload.id ? {...todo, isCompleted: true} : todo),
+            };
+            console.log('Next State: ', nextState);
+            return nextState;
+        }
+        case TODO_ACTIONS.COMPLETE_TODO_SUCCESS: {
+            const nextState = {
+
+            }
+            console.log('Next State: ', nextState);
+            return nextState;
+        }
+        case TODO_ACTIONS.COMPLETE_TODO_ERROR: {
+            const nextState = {
+
+            }
+            console.log('Next State: ', nextState);
+            return nextState;
+        }
+
         case TODO_ACTIONS.RESET_FILTERS: {
             const nextState = {
                 ...state,
