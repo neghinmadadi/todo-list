@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer } from 'react';
 import TodoList from './TodoList/TodoList.jsx';
 import TodoForm from './TodoForm.jsx';
 import SortBy from '../../shared/SortBy.jsx';
@@ -58,7 +58,7 @@ function TodosPage({token}) {
                     throw new Error(`Failed to fetch todos: ${response.status}`);
                 }
             } catch(error) {
-                const isFilterError = (debouncedFilterTerm !== '' || sortBy !== 'createdAt' || sortDirection !== 'desc');
+                const isFilterError = (debouncedFilterTerm !== '' || sortBy !== initialTodoState.sortBy || sortDirection !== initialTodoState.sortDirection);
                 dispatch({
                     type: TODO_ACTIONS.FETCH_ERROR,
                     payload: {
@@ -79,7 +79,14 @@ function TodosPage({token}) {
         dispatch({type: TODO_ACTIONS.RESET_FILTERS,});
     };
 
-    
+    // create a handler for new filter term
+    const handleFilterChange = (newTerm) => {
+        dispatch({
+            type: TODO_ACTIONS.SET_FILTER,
+            payload: {newTerm}
+        });
+    };
+
     async function addTodo(todoTitle) {
         const tempTodo = {
             id: Date.now(),
@@ -236,7 +243,18 @@ function TodosPage({token}) {
             }
             {/* add loading indicator */}
             {isTodoListLoading && <p>Loading todos...</p>}
-            <SortBy sortBy={sortBy} sortDirection={sortDirection} onSortByChange={setSortBy} onSortDirectionChange={setSortDirection}/>
+            <SortBy 
+                sortBy={sortBy} 
+                sortDirection={sortDirection} 
+                onSortByChange={(newSortBy) => dispatch({
+                    type: TODO_ACTIONS.SET_SORT,
+                    payload: {sortBy: newSortBy, sortDirection}
+                })} 
+                onSortDirectionChange={(newSortDirection) => dispatch({
+                    type: TODO_ACTIONS.SET_SORT,
+                    payload: {sortBy, sortDirection: newSortDirection}
+                })}
+            />
             <FilterInput filterTerm={filterTerm} onFilterChange={handleFilterChange}/>
             <TodoForm onAddTodo={addTodo} />
             <TodoList todoList={todoList} onCompleteTodo={completeTodo} onUpdateTodo={updateTodo} dataVersion={dataVersion} />

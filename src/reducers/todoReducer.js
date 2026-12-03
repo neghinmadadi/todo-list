@@ -165,6 +165,20 @@ export function todoReducer(state, action) {
             return nextState;
         }
 
+        //********************* Event handlers cases */
+        case TODO_ACTIONS.SET_FILTER: {
+            return {
+                ...state,
+                filterTerm: action.payload.newTerm
+            }
+        }
+        case TODO_ACTIONS.SET_SORT: {
+            return {
+                ...state,
+                sortBy: action.payload.sortBy,
+                sortDirection: action.payload.sortDirection
+            }
+        }
 
         //********************* Error Clearing cases */
         case TODO_ACTIONS.CLEAR_ERROR: {
@@ -180,16 +194,15 @@ export function todoReducer(state, action) {
             }
         }
 
+        //********************* Reset Filters case
         case TODO_ACTIONS.RESET_FILTERS: {
-            const nextState = {
+            return {
                 ...state,
                 sortBy: initialTodoState.sortBy,
                 sortDirection: initialTodoState.sortDirection,
                 filterTerm: initialTodoState.filterTerm,
                 filterError: initialTodoState.filterError,
             };
-            console.log('Next State reset filters: ', nextState);
-            return nextState;
         }
         default:
             throw new Error(`Unknown action type: ${action.type}`);
