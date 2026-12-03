@@ -247,6 +247,14 @@ function TodosPage({token}) {
                 invalidateCache();
             }
         } catch(error) {
+            dispatch({
+                type: TODO_ACTIONS.UPDATE_TODO_ERROR,
+                payload: {
+                    originalTodo,
+                    message: `Error: ${error.name} | ${error.message}`,
+                }
+            });
+
             setTodoList(previous => (previous.map(todo => todo.id === editedTodo.id ? originalTodo : todo)));
             setError(`Error: ${error.name} | ${error.message}`);
         }  
