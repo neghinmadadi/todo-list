@@ -9,36 +9,22 @@ import { TODO_ACTIONS, initialTodoState, todoReducer } from '../../reducers/todo
 
 function TodosPage({token}) {
 
-    const [todoList, setTodoList] = useState([]);
-    const [error, setError] = useState('');
-    const [isTodoListLoading, setIsTodoListLoading] = useState(false);
-
-    const [sortBy, setSortBy] = useState('createdAt');
-    const [sortDirection, setSortDirection] = useState('desc');
-
-    const [filterTerm, setFilterTerm] = useState('');
-    const debouncedFilterTerm = useDebounce(filterTerm, 300);
-
-    const [dataVersion, setDataVersion] = useState(0);
-
-    const [filterError, setFilterError] = useState('');
-
     const [state, dispatch] = useReducer(todoReducer, initialTodoState);
-    // const {
-    //     todoList,
-    //     error,
-    //     filterError,
-    //     isTodoListLoading,
-    //     sortBy,
-    //     sortDirection,
-    //     filterTerm,
-    //     dataVersion,
-    // } = state;
+    const {
+        todoList,
+        error,
+        filterError,
+        isTodoListLoading,
+        sortBy,
+        sortDirection,
+        filterTerm,
+        dataVersion,
+    } = state;
+
+    const debouncedFilterTerm = useDebounce(filterTerm, 300);
 
     useEffect(() => {
         async function fetchTodos() {
-            setIsTodoListLoading(true);
-            setError('');
             dispatch({type: TODO_ACTIONS.FETCH_START});
 
             try {
@@ -65,8 +51,7 @@ function TodosPage({token}) {
                         type: TODO_ACTIONS.FETCH_SUCCESS,
                         payload: {todos: fetchedTodos},
                     });
-                    setTodoList(fetchedTodos);
-                    setFilterError('');
+                    
                 } else if (response.status === 401) {
                     throw new Error('Unauthorized Access');
                 } else {
@@ -81,13 +66,6 @@ function TodosPage({token}) {
                         isFilterError,
                     }
                 });
-                if (debouncedFilterTerm || sortBy !== 'createdAt' || sortDirection !== 'desc') {
-                    setFilterError(`Error filtering/sorting todos: ${error.message}`);
-                } else {
-                    setError(`Error fetching todos: ${error.message}`);
-                }
-            } finally {
-                setIsTodoListLoading(false);
             }
         }
 
@@ -99,32 +77,16 @@ function TodosPage({token}) {
     // create a function to reset all the filters
     const handleResetFilters = () => {
         dispatch({type: TODO_ACTIONS.RESET_FILTERS,});
-        setFilterTerm('');
-        setSortBy('createdAt');
-        setSortDirection('desc');
-        setFilterError('');
     };
 
-    // create a function to invalidate cache
-    const invalidateCache = useCallback(() => {
-        setDataVersion(previous => previous + 1);
-    }, []);
-
-    // create a handler for new filter term
-    const handleFilterChange = (newTerm) => {
-        setFilterTerm(newTerm);
-    };
-
+    
     async function addTodo(todoTitle) {
-        setError('');
         const tempTodo = {
             id: Date.now(),
             title: todoTitle,
             isCompleted: false
         }
-        // update todoList
-        setTodoList(previous => [tempTodo, ...previous]);
-        // keep new todo id for possible rollback
+        // update todoList (optimistically)
         dispatch({
             type: TODO_ACTIONS.ADD_TODO_START,
             payload: {tempId: tempTodo.id, todoTitle}
@@ -142,11 +104,7 @@ function TodosPage({token}) {
             });
             if (response.ok) {
                 // create the verified todo
-                // const {id, title, isCompleted} = await response.json();
                 const verifiedTodo = await response.json();
-    
-                setTodoList(previous => (previous.map(todo => todo.id === tempTodo.id ? verifiedTodo : todo)));
-                invalidateCache();
 
                 dispatch({
                     type: TODO_ACTIONS.ADD_TODO_SUCCESS,
@@ -159,9 +117,6 @@ function TodosPage({token}) {
                 throw new Error(`Failed to add the new todo: ${response.status}`);
             }
         } catch(error) {
-            setTodoList(previous => (previous.filter(todo => todo.id !== tempTodo.id)));
-            setError(`Error: ${error.name} | ${error.message}`);
-
             dispatch({
                 type: TODO_ACTIONS.ADD_TODO_ERROR,
                 payload: {
@@ -173,12 +128,9 @@ function TodosPage({token}) {
     }
 
    async function completeTodo(id) {
-        setError('');
         // store the original todo for potential rollback
         const previousTodo = todoList.find(todo => todo.id === id);
         // optimistically update the todo as completed in the list
-        setTodoList(previous => previous.map(todo => todo.id === id ? {...todo, isCompleted: true} : todo));
-
         dispatch({
             type: TODO_ACTIONS.COMPLETE_TODO_START,
             payload: {id}
@@ -200,7 +152,6 @@ function TodosPage({token}) {
                 dispatch({
                     type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS,
                 });
-                invalidateCache();
             }
         } catch(error) {
             dispatch({
@@ -211,18 +162,13 @@ function TodosPage({token}) {
                     message: `Error: ${error.name} | ${error.message}`,
                 }
             });
-            setTodoList(previous => (previous.map(todo => todo.id === id ? previousTodo : todo)));
-            setError(`Error: ${error.name} | ${error.message}`);
         }
     }
 
     async function updateTodo(editedTodo) {
-        setError('');
         // store the original todo for potential rollback
         const originalTodo = todoList.find(todo => todo.id === editedTodo.id);
         // Optimistically update todoList
-        setTodoList(previous => previous.map(todo => todo.id === editedTodo.id ? editedTodo : todo));
-
         dispatch({
             type: TODO_ACTIONS.UPDATE_TODO_START,
             payload: {editedTodo}
@@ -244,7 +190,6 @@ function TodosPage({token}) {
                 dispatch({
                     type: TODO_ACTIONS.UPDATE_TODO_SUCCESS,
                 });
-                invalidateCache();
             }
         } catch(error) {
             dispatch({
@@ -254,9 +199,6 @@ function TodosPage({token}) {
                     message: `Error: ${error.name} | ${error.message}`,
                 }
             });
-
-            setTodoList(previous => (previous.map(todo => todo.id === editedTodo.id ? originalTodo : todo)));
-            setError(`Error: ${error.name} | ${error.message}`);
         }  
     }
 
@@ -268,7 +210,7 @@ function TodosPage({token}) {
                     <p role="alert">{error}</p>
                     <button
                         type="button"
-                        onClick={() => setError('')}
+                        onClick={() => dispatch({type: TODO_ACTIONS.CLEAR_ERROR})}
                     >
                         Clear Error
                     </button>
@@ -280,7 +222,7 @@ function TodosPage({token}) {
                     <p role="alert">{filterError}</p>
                     <button
                         type="button"
-                        onClick={() => setFilterError('')}
+                        onClick={() => dispatch({type: TODO_ACTIONS.CLEAR_FILTER_ERROR})}
                     >
                         Clear Filter Error
                     </button>
