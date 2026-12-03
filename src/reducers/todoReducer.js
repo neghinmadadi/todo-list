@@ -77,7 +77,7 @@ export function todoReducer(state, action) {
         // ********************* ADD_TODO_* cases
         case TODO_ACTIONS.ADD_TODO_START: {
             const newTodo = {
-                id: Date.now(),
+                id: action.payload.tempId,
                 title: action.payload.todoTitle,
                 isCompleted: false
             }
@@ -90,21 +90,19 @@ export function todoReducer(state, action) {
             return nextState;
         }
         case TODO_ACTIONS.ADD_TODO_SUCCESS: {
-            const verifiedTodo = {
-                id: action.payload.id, 
-                title:action.payload.title, 
-                isCompleted: action.payload.isCompleted}
             const nextState = {
                 ...state,
-                todoList: state.todoList.map(todo => todo.id === action.payload.id ? verifiedTodo : todo),
+                todoList: state.todoList.map(todo => todo.id === action.payload.tempId ? action.payload.verifiedTodo : todo),
                 dataVersion: state.dataVersion + 1,
             }
-            console.log('Next State: ', nextState);
+            console.log('SUCCESS Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.ADD_TODO_ERROR: {
             const nextState = {
-                
+                ...state,
+                error: action.payload.message,
+                todoList: state.todoList.filter(todo => todo.id !== action.payload.tempId),
             }
             console.log('Next State: ', nextState);
             return nextState;

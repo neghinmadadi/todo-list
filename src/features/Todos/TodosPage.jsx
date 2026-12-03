@@ -117,16 +117,17 @@ function TodosPage({token}) {
 
     async function addTodo(todoTitle) {
         setError('');
-        const newTodo = {
+        const tempTodo = {
             id: Date.now(),
             title: todoTitle,
             isCompleted: false
         }
         // update todoList
-        setTodoList(previous => [newTodo, ...previous]);
+        setTodoList(previous => [tempTodo, ...previous]);
+        // keep new todo id for possible rollback
         dispatch({
             type: TODO_ACTIONS.ADD_TODO_START,
-            payload: {todoTitle}
+            payload: {tempId: tempTodo.id, todoTitle}
         });
 
         try {
@@ -137,28 +138,38 @@ function TodosPage({token}) {
                     'X-CSRF-TOKEN': token,
                 },
                 credentials: 'include',
-                body: JSON.stringify({title: newTodo.title, isCompleted: newTodo.isCompleted})
+                body: JSON.stringify({title: tempTodo.title, isCompleted: tempTodo.isCompleted})
             });
             if (response.ok) {
                 // create the verified todo
-                const {id, title, isCompleted} = await response.json();
-                setTodoList(previous => (previous.map(todo => todo.id === newTodo.id ? {id, title, isCompleted} : todo)));
+                // const {id, title, isCompleted} = await response.json();
+                const verifiedTodo = await response.json();
+                console.log('verifiedTodo: ', verifiedTodo);
+                console.log(`verifiedTodo: ${verifiedTodo.id} ${verifiedTodo.title} ${verifiedTodo.isCompleted}`);
+                setTodoList(previous => (previous.map(todo => todo.id === tempTodo.id ? verifiedTodo : todo)));
                 invalidateCache();
 
                 dispatch({
                     type: TODO_ACTIONS.ADD_TODO_SUCCESS,
                     payload: {
-                        id,
-                        title,
-                        isCompleted,
+                        tempId: tempTodo.id,
+                        verifiedTodo,
                     }
                 });
             } else {
                 throw new Error(`Failed to add the new todo: ${response.status}`);
             }
         } catch(error) {
-            setTodoList(previous => (previous.filter(todo => todo.id !== newTodo.id)));
+            setTodoList(previous => (previous.filter(todo => todo.id !== tempTodo.id)));
             setError(`Error: ${error.name} | ${error.message}`);
+
+            dispatch({
+                type: TODO_ACTIONS.ADD_TODO_ERROR,
+                payload: {
+                    message: `Error: ${error.name} | ${error.message}`,
+                    tempId: tempTodo.id,
+                },
+            });
         }
     }
 
@@ -168,7 +179,7 @@ function TodosPage({token}) {
         const previousTodo = todoList.find(todo => todo.id === id);
         // optimistically update the todo as completed in the list
         setTodoList(previous => previous.map(todo => todo.id === id ? {...todo, isCompleted: true} : todo));
-
+        
         try {
             const response = await fetch(`/api/tasks/${id}`, {
                 method: 'PATCH',
