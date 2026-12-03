@@ -197,6 +197,9 @@ function TodosPage({token}) {
             if (!response.ok) {
                 throw new Error(`Failed to update the task as completed: ${response.status}`);
             } else {
+                dispatch({
+                    type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS,
+                });
                 invalidateCache();
             }
         } catch(error) {

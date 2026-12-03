@@ -115,12 +115,13 @@ export function todoReducer(state, action) {
                 error: '',
                 todoList: state.todoList.map(todo => todo.id === action.payload.id ? {...todo, isCompleted: true} : todo),
             };
-            console.log('Next State: ', nextState);
+            // console.log('Next State: ', nextState);
             return nextState;
         }
         case TODO_ACTIONS.COMPLETE_TODO_SUCCESS: {
             const nextState = {
-
+                ...state,
+                dataVersion: state.dataVersion + 1,
             }
             console.log('Next State: ', nextState);
             return nextState;
