@@ -6,8 +6,9 @@ import useDebounce from '../../utils/useDebounce.js';
 import FilterInput from '../../shared/FilterInput.jsx';
 
 import { TODO_ACTIONS, initialTodoState, todoReducer } from '../../reducers/todoReducer.js';
+import { useAuth } from '../../contexts/AuthContext.jsx';
 
-function TodosPage({token}) {
+function TodosPage() {
 
     const [state, dispatch] = useReducer(todoReducer, initialTodoState);
     const {
@@ -22,6 +23,8 @@ function TodosPage({token}) {
     } = state;
 
     const debouncedFilterTerm = useDebounce(filterTerm, 300);
+
+    const {token} = useAuth();
 
     useEffect(() => {
         async function fetchTodos() {
