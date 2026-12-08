@@ -1,0 +1,94 @@
+import { useEffect, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+
+function ProfilePage() {
+    const [totalTodos, setTotalTodos] = useState(0);
+    const [completedTodos, setCompletedTodos] = useState(0);
+    const [activeTodos, setActiveTodos] = useState(0);
+
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const {token, name} = useAuth();
+
+    // fetch todos
+    useEffect(() => {
+        async function fetchTodoStats() {
+            if (!token) return;
+
+            try {
+                setIsLoading(true);
+                setError('');
+
+                const options = {
+                    headers: {
+                        "X-CSRF-TOKEN": token,
+                    },
+                    credentials: "include",
+                };
+                const response = await fetch(`/api/tasks`, options);
+                if (response.status === 401) {
+                    throw new Error('Unauthorized');
+                }
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch todos');
+                }
+                
+                const data = await response.json();
+                setTotalTodos(data.tasks.length);
+                setCompletedTodos(data.tasks.filter(todo => todo.isCompleted).length);
+                setActiveTodos(data.tasks.filter(todo => !todo.isCompleted).length);
+
+            } catch(error) {
+                setError(`Error loading statistics: ${error.message}`);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+
+        fetchTodoStats();
+    }, [token]);
+
+    // create content based on states
+    let pageContent;
+    if (isLoading) {
+        pageContent = <p>Loading stats...</p>;
+    } else if (error) {
+        pageContent = <p role="alert">{error}</p>;
+    } else if (totalTodos > 0) {
+        pageContent = (
+            <div>
+                <section>
+                    <h3>Todos Statistics</h3>
+                    <p>Total Todos Count: {totalTodos}</p>
+                    <p>{completedTodos ? `Completed Todos Count: ${completedTodos}` : "No completed tasks yet"}</p>
+                    <p>{activeTodos ? `Active Todos Count: ${activeTodos}` : "Zero active tasks. Every single task is checked off!"}</p>
+                </section>
+
+                <section>
+                    <h4>Completion Percentage:</h4>
+                    <p>{Math.round((completedTodos / totalTodos) * 100)}%</p>
+                </section>
+            </div>
+        )
+    } else {
+        pageContent = (
+            <section>
+                <p>No todos yet. Add your tasks to start tracking your stats!</p>
+            </section>
+        )
+    }
+
+
+    return (
+        <div>
+            <h2>{`Welcome back ${name}`}</h2>
+            {pageContent}
+        </div>
+    )
+
+}
+
+export default ProfilePage;
+
