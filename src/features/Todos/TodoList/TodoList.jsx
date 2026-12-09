@@ -2,30 +2,50 @@
 import { useMemo } from 'react';
 import TodoListItem from './TodoListItem.jsx';
 
-function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion}) {
-    // remove completed todos from todoList (keep only todos with isCompleted = false)
-    // create a memoized filteredTodoList
+function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter}) {
+    
+    // create a memoized filteredTodoList based on status
     const filteredTodoList = useMemo(() => {
+        const filterTodos = () => {
+            if (statusFilter === 'active') {
+                return todoList.filter(todo => !todo.isCompleted);
+            } else if (statusFilter === 'completed') {
+                return todoList.filter(todo => todo.isCompleted);
+            } else {
+                return todoList;
+            }
+        }
+
         return {
             version: dataVersion,
-            todos: todoList.filter(todo => !todo.isCompleted)
+            todos: filterTodos(),
         }
-    }, [dataVersion, todoList]);
+    }, [dataVersion, todoList, statusFilter]);
+
+    const getEmptyMessage = () => {
+        switch (statusFilter) {
+        case 'completed':
+            return 'No completed todos yet. Complete some tasks to see them here.';
+        case 'active':
+            return 'No active todos. Add a todo above to get started.';
+        case 'all':
+        default:
+            return 'Add todo above to get started.';
+        }
+    };
     
-    return (
-        (filteredTodoList.todos.length === 0 ? 
-            <p>Add todo above to get started</p> : 
-            <ul>
-                {filteredTodoList.todos.map(todo => (
-                    <TodoListItem
-                        key={todo.id}
-                        todo={todo}
-                        onCompleteTodo={onCompleteTodo}
-                        onUpdateTodo={onUpdateTodo}
-                    />
-                ))}
-            </ul>
-        )
+    return ( filteredTodoList.todos.length === 0
+        ? <p>{getEmptyMessage()}</p> 
+        : (<ul>
+            {filteredTodoList.todos.map(todo => (
+                <TodoListItem
+                    key={todo.id}
+                    todo={todo}
+                    onCompleteTodo={onCompleteTodo}
+                    onUpdateTodo={onUpdateTodo}
+                />
+            ))}
+        </ul>)
     );
 }
 
