@@ -20,7 +20,7 @@ function ProfilePage() {
                 setIsLoading(true);
                 setError('');
 
-                const params = new URLSearchParams({limit: 100});
+                const params = new URLSearchParams({limit: 99});
                 const options = {
                     headers: {
                         "X-CSRF-TOKEN": token,
