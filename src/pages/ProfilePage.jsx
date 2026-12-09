@@ -20,13 +20,14 @@ function ProfilePage() {
                 setIsLoading(true);
                 setError('');
 
+                const params = new URLSearchParams({limit: 100});
                 const options = {
                     headers: {
                         "X-CSRF-TOKEN": token,
                     },
                     credentials: "include",
                 };
-                const response = await fetch(`/api/tasks`, options);
+                const response = await fetch(`/api/tasks?${params}`, options);
                 if (response.status === 401) {
                     throw new Error('Unauthorized');
                 }
