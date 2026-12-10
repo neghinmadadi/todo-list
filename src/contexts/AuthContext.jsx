@@ -16,8 +16,9 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
     // State for authentication
-    const [email, setEmail] = useState("");
-    const [token, setToken] = useState("");
+    const [email, setEmail] = useState('');
+    const [token, setToken] = useState('');
+    const [name, setName] = useState('');
 
     const login = async (userEmail, password) => {
         try {
@@ -35,6 +36,7 @@ export function AuthProvider({ children }) {
                 // Success: Update state
                 setEmail(data.email);
                 setToken(data.csrfToken);
+                setName(data.name);
                 return { success: true };
             } else {
                 // Failure: Return error
@@ -57,6 +59,7 @@ export function AuthProvider({ children }) {
         if (!token) {
             setEmail('');
             setToken('');
+            setName('');
 
             return {
                 success: true
@@ -91,6 +94,7 @@ export function AuthProvider({ children }) {
         } finally {
             setEmail('');
             setToken('');
+            setName('');
         }
     }
 
@@ -98,6 +102,7 @@ export function AuthProvider({ children }) {
     const value = {
         email,
         token,
+        name,
         isAuthenticated: !!token,
         login,
         logout,

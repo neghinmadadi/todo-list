@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useNavigate, useLocation } from 'react-router';
 
-function Logon() {
+function LoginPage() {
 
     // controlled form inputs
     const [email, setEmail] = useState('');
@@ -11,7 +12,19 @@ function Logon() {
     // to show loading state during login
     const [isLoggingOn, setIsLoggingOn] = useState(false);
 
-    const {login} = useAuth();
+    const {isAuthenticated, login} = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    // Get intended destination from location state, default to /todos
+    const from = location.state?.from?.pathname || '/todos';
+
+    // redirect to the intended destination if authenticated
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigate(from, {replace: true});
+        }
+    }, [isAuthenticated, from, navigate]);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -68,4 +81,5 @@ function Logon() {
     )
 }
 
-export default Logon;
+export default LoginPage;
+
