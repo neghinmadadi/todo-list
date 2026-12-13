@@ -6,7 +6,7 @@ import LoginPage from './pages/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import NotFoundPage from './pages/NotFoundPage';
 import RequireAuth from './components/RequireAuth';
-import Header from "./shared/Header.jsx";
+import Header from "./layout/Header.jsx";
 import TodosPage from "./pages/TodosPage.jsx";
 
 function App() {
