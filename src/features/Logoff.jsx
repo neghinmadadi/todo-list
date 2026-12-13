@@ -1,3 +1,4 @@
+import styles from "./Logoff.module.css";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
 
@@ -20,6 +21,7 @@ function Logoff() {
     return (
         <button
             type="button"
+            className={styles.button}
             onClick={handleLogout}
         >
             Log Off
