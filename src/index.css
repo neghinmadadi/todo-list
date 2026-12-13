@@ -3,16 +3,18 @@
 /******************************/
 :root {
   /* Colors for buttons, links, active nav link, focus ring */
-  --color-primary: #2d68e9;
-  --color-primary-hover: oklch(0.4 0.15 256.4);
+  --color-primary: oklch(50% 0.134 242.749);
+  --color-primary-hover: oklch(44.3% 0.11 240.79);
   --color-on-primary: white;
-  --color-disabled: #6b7280;
+  --color-focus: oklch(39.1% 0.09 240.876);
+  --color-disabled: oklch(55.4% 0.046 257.417);
 
   /* Colors for page body: background, cards, form fields */
-  --color-bg: oklch(0.86 0.1 337.64 / 0.18);
-  --color-surface: oklch(97.7% 0.017 320.058);
-  --color-border: oklch(29.3% 0.136 325.661);
-  --color-text: black;
+  --color-bg: oklch(95.1% 0.026 236.824);
+  --color-on-bg: oklch(39.1% 0.09 240.876);
+  --color-surface: white;
+  --color-border: oklch(55.4% 0.046 257.417);
+  --color-text: oklch(20.8% 0.042 265.755);
   --color-text-muted: oklch(0.446 0.043 257.281);
 
   /* Colors for error messages, checkbox */
@@ -63,7 +65,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
