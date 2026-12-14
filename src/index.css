@@ -14,6 +14,7 @@
   --color-on-bg: oklch(39.1% 0.09 240.876);
   --color-surface: white;
   --color-border: oklch(55.4% 0.046 257.417);
+  --color-divider: oklch(92.9% 0.013 255.508);
   --color-text: oklch(20.8% 0.042 265.755);
   --color-text-muted: oklch(0.446 0.043 257.281);
 

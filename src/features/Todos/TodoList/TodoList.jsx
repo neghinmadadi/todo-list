@@ -1,6 +1,7 @@
 
 import { useMemo } from 'react';
 import TodoListItem from './TodoListItem.jsx';
+import styles from "./TodoList.module.css";
 
 function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter}) {
     
@@ -35,8 +36,8 @@ function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFi
     };
     
     return ( filteredTodoList.todos.length === 0
-        ? <p>{getEmptyMessage()}</p> 
-        : (<ul>
+        ? <p className={styles.empty}>{getEmptyMessage()}</p> 
+        : (<ul className={styles.list}>
             {filteredTodoList.todos.map(todo => (
                 <TodoListItem
                     key={todo.id}
@@ -45,7 +46,7 @@ function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFi
                     onUpdateTodo={onUpdateTodo}
                 />
             ))}
-        </ul>)
+            </ul>)
     );
 }
 

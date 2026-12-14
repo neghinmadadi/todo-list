@@ -1,0 +1,51 @@
+.item {
+    border-bottom: thin solid var(--color-divider);
+    padding-block: var(--space-sm);
+}
+
+.form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.editing {
+    align-items: flex-end;
+}
+
+.form > div {
+    flex: 1 1 8rem;
+}
+
+.checkbox {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--color-success);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.title {
+    background-color: transparent;
+    color: var(--color-text);
+    border: none;
+    text-align: left;
+    padding-inline: var(--space-xs);
+    flex: 1;
+}
+
+.title:hover:not(:disabled) {
+    text-decoration: underline;
+    background-color: var(--color-surface);
+}
+
+.completed {
+    text-decoration:line-through;
+    color: var(--color-text-muted);
+}
+
+
+.title.completed:hover:not(:disabled) {
+    text-decoration: underline line-through;
+}
+

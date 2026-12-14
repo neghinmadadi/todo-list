@@ -2,6 +2,7 @@
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
 import {isValidTodoTitle} from '../../../utils/todoValidation.js';
 import { useEditableTitle } from '../../../hooks/useEditableTitle.js';
+import styles from "./TodoListItem.module.css";
 
 function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
 
@@ -28,8 +29,11 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
 
     
     return (
-        <li>
-            <form onSubmit={handleUpdate}>
+        <li className={styles.item}>
+            <form 
+                className={isEditing ? `${styles.form} ${styles.editing}` : styles.form} 
+                onSubmit={handleUpdate}
+            >
                 {isEditing ? (
                     <>
                         <TextInputWithLabel 
@@ -51,12 +55,14 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
                     <>
                         <input 
                             type="checkbox"
+                            className={styles.checkbox}
                             aria-label={`Mark ${todo.title} complete`}
                             checked={todo.isCompleted}
                             onChange={() => onCompleteTodo(todo.id)}
                         />
                         <button 
                             type="button"
+                            className={todo.isCompleted ? `${styles.title} ${styles.completed}` : styles.title}
                             aria-label={`Edit ${todo.title}`}
                             onClick={startEditing}
                         >
