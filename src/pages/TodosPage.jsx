@@ -8,6 +8,7 @@ import useDebounce from "../utils/useDebounce.js";
 import FilterInput from "../shared/FilterInput.jsx";
 import { TODO_ACTIONS, initialTodoState, todoReducer } from "../reducers/todoReducer.js";
 import { useAuth } from "../contexts/AuthContext.jsx";
+import styles from "./TodosPage.module.css";
 
 function TodosPage() {
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
@@ -247,10 +248,10 @@ function TodosPage() {
   }
 
   return (
-    <div>
+    <div className={styles.card}>
       {/* add error display section */}
       {error && (
-        <div>
+        <div className={styles.errorBanner}>
           <p role="alert">{error}</p>
           <button
             type="button"
@@ -262,7 +263,7 @@ function TodosPage() {
       )}
       {/* filter error section */}
       {filterError && (
-        <div>
+        <div className={styles.errorBanner}>
           <p role="alert">{filterError}</p>
           <button
             type="button"
@@ -276,28 +277,30 @@ function TodosPage() {
         </div>
       )}
       {/* add loading indicator */}
-      {isTodoListLoading && <p>Loading todos...</p>}
-      <SortBy
-        sortBy={sortBy}
-        sortDirection={sortDirection}
-        onSortByChange={(newSortBy) =>
-          dispatch({
-            type: TODO_ACTIONS.SET_SORT,
-            payload: { sortBy: newSortBy, sortDirection },
-          })
-        }
-        onSortDirectionChange={(newSortDirection) =>
-          dispatch({
-            type: TODO_ACTIONS.SET_SORT,
-            payload: { sortBy, sortDirection: newSortDirection },
-          })
-        }
-      />
-      <StatusFilter />
-      <FilterInput
-        filterTerm={filterTerm}
-        onFilterChange={handleFilterChange}
-      />
+        {isTodoListLoading && <p className={styles.loading}>Loading todos...</p>}
+      <div className={styles.controls}>
+        <SortBy
+          sortBy={sortBy}
+          sortDirection={sortDirection}
+          onSortByChange={(newSortBy) =>
+            dispatch({
+              type: TODO_ACTIONS.SET_SORT,
+              payload: { sortBy: newSortBy, sortDirection },
+            })
+          }
+          onSortDirectionChange={(newSortDirection) =>
+            dispatch({
+              type: TODO_ACTIONS.SET_SORT,
+              payload: { sortBy, sortDirection: newSortDirection },
+            })
+          }
+        />
+        <StatusFilter />
+        <FilterInput
+          filterTerm={filterTerm}
+          onFilterChange={handleFilterChange}
+        />
+      </div>
       <TodoForm onAddTodo={addTodo} />
       <TodoList
         todoList={todoList}
@@ -306,7 +309,7 @@ function TodosPage() {
         dataVersion={dataVersion}
         statusFilter={statusFilter}
       />
-      <div>
+      <div className={styles.pagination}>
         <button
           type='button'
           onClick={() => handlePageChange(page - 1)}
