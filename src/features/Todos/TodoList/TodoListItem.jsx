@@ -36,7 +36,7 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
                             value={workingTitle} 
                             onChange={(event) => updateTitle(event.target.value)}
                             elementId={`edit${todo.id}`}
-                            // labelText="Edit todo"
+                            labelText="Edit todo"
                         />
                         <button type="button" onClick={cancelEdit}>Cancel</button>
                         <button 
@@ -49,15 +49,19 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
                     </>
                 ) : (
                     <>
-                        <label>
-                            <input 
-                                type="checkbox"
-                                id={`checkbox${todo.id}`}
-                                checked={todo.isCompleted}
-                                onChange={() => onCompleteTodo(todo.id)}
-                            />
-                        </label>
-                        <span onClick={startEditing}>{todo.title}</span>
+                        <input 
+                            type="checkbox"
+                            aria-label={`Mark ${todo.title} complete`}
+                            checked={todo.isCompleted}
+                            onChange={() => onCompleteTodo(todo.id)}
+                        />
+                        <button 
+                            type="button"
+                            aria-label={`Edit ${todo.title}`}
+                            onClick={startEditing}
+                        >
+                            {todo.title}
+                        </button>
                     </>
                 )}
             </form>
