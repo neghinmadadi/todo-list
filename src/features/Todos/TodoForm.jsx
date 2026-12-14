@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel.jsx';
 import {isValidTodoTitle} from '../../utils/todoValidation.js';
+import styles from "./TodoForm.module.css";
 
 function TodoForm({onAddTodo}) {
 
@@ -17,7 +18,7 @@ function TodoForm({onAddTodo}) {
     };
     
     return (
-        <form onSubmit={handleAddTodo}>
+        <form className={styles.form} onSubmit={handleAddTodo}>
             <TextInputWithLabel
                 ref={inputRef}
                 value={workingTodoTitle}
@@ -29,8 +30,6 @@ function TodoForm({onAddTodo}) {
             <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)}>
                 Add Todo
             </button>
-            {/**check whether input field updates as user types (commented out after success)*/}
-            {/* <p>{workingTodoTitle ? `Adding ${workingTodoTitle.trim()}` : "Add todo above"}</p> */}
         </form>
     );
 }

@@ -1,0 +1,9 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.field input {
+    width: 100%;
+}

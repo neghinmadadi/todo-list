@@ -249,7 +249,6 @@ function TodosPage() {
 
   return (
     <div className={styles.card}>
-      {/* add error display section */}
       {error && (
         <div className={styles.errorBanner}>
           <p role="alert">{error}</p>
@@ -261,7 +260,7 @@ function TodosPage() {
           </button>
         </div>
       )}
-      {/* filter error section */}
+
       {filterError && (
         <div className={styles.errorBanner}>
           <p role="alert">{filterError}</p>
@@ -276,8 +275,11 @@ function TodosPage() {
           </button>
         </div>
       )}
-      {/* add loading indicator */}
-        {isTodoListLoading && <p className={styles.loading}>Loading todos...</p>}
+      
+      {isTodoListLoading && <p className={styles.loading}>Loading todos...</p>}
+      
+      <TodoForm onAddTodo={addTodo} />
+      
       <div className={styles.controls}>
         <SortBy
           sortBy={sortBy}
@@ -301,7 +303,7 @@ function TodosPage() {
           onFilterChange={handleFilterChange}
         />
       </div>
-      <TodoForm onAddTodo={addTodo} />
+
       <TodoList
         todoList={todoList}
         onCompleteTodo={completeTodo}
@@ -309,6 +311,7 @@ function TodosPage() {
         dataVersion={dataVersion}
         statusFilter={statusFilter}
       />
+
       <div className={styles.pagination}>
         <button
           type='button'
@@ -325,7 +328,7 @@ function TodosPage() {
         >
           Next
         </button>
-      </div>
+      </div>     
     </div>
   );
 }
