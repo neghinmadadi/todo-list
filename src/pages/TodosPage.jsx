@@ -248,7 +248,7 @@ function TodosPage() {
   }
 
   return (
-    <div className={styles.card}>
+    <div className={styles.page}>
       {error && (
         <div className={styles.errorBanner}>
           <p role="alert">{error}</p>

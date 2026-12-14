@@ -1,10 +1,6 @@
 
-/***** Page card *****/
-.card {
-  background-color: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--space-xl);
+/***** Page layout *****/
+.page {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
