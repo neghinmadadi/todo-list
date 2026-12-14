@@ -32,6 +32,14 @@ function ProfilePage() {
                 if (response.status === 401) {
                     throw new Error('Unauthorized');
                 }
+                // the API answers 404 (not 200 with an empty list) when the user has 0 tasks,
+                // so treat it as an empty result instead of an error
+                if (response.status === 404) {
+                    setTotalTodos(0);
+                    setActiveTodos(0);
+                    setCompletedTodos(0);
+                    return;
+                }
 
                 if (!response.ok) {
                     throw new Error('Failed to fetch todos');

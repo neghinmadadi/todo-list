@@ -69,6 +69,14 @@ function TodosPage() {
             payload: { todos: fetchedTodos },
           });
           setHasNext(data.pagination.hasNext);
+        } else if (response.status === 404) {
+          // the API answers 404 (not 200 with an empty list) when no todos match,
+          // so treat it as an empty result instead of an error
+          dispatch({ 
+            type: TODO_ACTIONS.FETCH_SUCCESS, 
+            payload: { todos: [] } 
+          });
+          setHasNext(false);
         } else if (response.status === 401) {
           throw new Error("Unauthorized Access");
         } else {
@@ -310,6 +318,7 @@ function TodosPage() {
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
         statusFilter={statusFilter}
+        searchTerm={debouncedFilterTerm}
       />
 
       <div className={styles.pagination}>

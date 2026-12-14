@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import TodoListItem from './TodoListItem.jsx';
 import styles from "./TodoList.module.css";
 
-function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter}) {
+function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter, searchTerm}) {
     
     // create a memoized filteredTodoList based on status
     const filteredTodoList = useMemo(() => {
@@ -24,6 +24,9 @@ function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFi
     }, [dataVersion, todoList, statusFilter]);
 
     const getEmptyMessage = () => {
+        if (searchTerm) {
+            return (`No todos match "${searchTerm}".`)
+        }
         switch (statusFilter) {
         case 'completed':
             return 'No completed todos yet. Complete some tasks to see them here.';
