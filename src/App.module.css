@@ -1,6 +1,6 @@
 
 .main {
-    max-width: var(--content-width);
+    width: min(100% - 2 * var(--space-lg), var(--content-width));
     margin-inline: auto;
     padding: var(--space-xl);
     background-color: var(--color-surface);
@@ -9,3 +9,8 @@
     margin-block-end: var(--space-xl);
 }
 
+@media (max-width: 600px) {
+  .main {
+    padding: var(--space-md);
+  }
+}
