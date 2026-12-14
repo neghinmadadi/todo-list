@@ -1,6 +1,6 @@
 
 import TextInputWithLabel from '../../../shared/TextInputWithLabel.jsx';
-import {isValidTodoTitle} from '../../../utils/todoValidation.js';
+import {isValidTodoTitle, MAX_TITLE_LENGTH} from '../../../utils/todoValidation.js';
 import { useEditableTitle } from '../../../hooks/useEditableTitle.js';
 import styles from "./TodoListItem.module.css";
 
@@ -24,7 +24,7 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
         if(!isValidTodoTitle(workingTitle)) return;
 
         const finalTitle = finishEdit();
-        onUpdateTodo({ ...todo, title: finalTitle });
+        onUpdateTodo({ ...todo, title: finalTitle.trim() });
     }
 
     
@@ -41,6 +41,7 @@ function TodoListItem({todo, onCompleteTodo, onUpdateTodo}) {
                             onChange={(event) => updateTitle(event.target.value)}
                             elementId={`edit${todo.id}`}
                             labelText="Edit todo"
+                            maxLength={MAX_TITLE_LENGTH}
                         />
                         <button type="button" onClick={cancelEdit}>Cancel</button>
                         <button 

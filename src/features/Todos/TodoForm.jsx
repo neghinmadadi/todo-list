@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import TextInputWithLabel from '../../shared/TextInputWithLabel.jsx';
-import {isValidTodoTitle} from '../../utils/todoValidation.js';
+import {isValidTodoTitle, MAX_TITLE_LENGTH} from '../../utils/todoValidation.js';
 import styles from "./TodoForm.module.css";
 
 function TodoForm({onAddTodo}) {
@@ -11,7 +11,7 @@ function TodoForm({onAddTodo}) {
     const handleAddTodo = (event) => {
         event.preventDefault();
 
-        onAddTodo(workingTodoTitle);
+        onAddTodo(workingTodoTitle.trim());
         // reset the input field
         setWorkingTodoTitle('');
         inputRef.current.focus();
@@ -25,6 +25,7 @@ function TodoForm({onAddTodo}) {
                 onChange={(event) => setWorkingTodoTitle(event.target.value)}
                 elementId="todoTitle"
                 labelText="Todo"
+                maxLength={MAX_TITLE_LENGTH}
             />
             
             <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)}>

@@ -1,6 +1,6 @@
 import styles from "./TextInputWithLabel.module.css"
 
-function TextInputWithLabel({elementId, labelText, onChange, ref, value}) {
+function TextInputWithLabel({elementId, labelText, maxLength, onChange, ref, value}) {
 
     return (
         <div className={styles.field}>
@@ -11,6 +11,7 @@ function TextInputWithLabel({elementId, labelText, onChange, ref, value}) {
                 ref={ref}
                 value={value}
                 onChange={onChange}
+                maxLength={maxLength}
             />
         </div>
     )

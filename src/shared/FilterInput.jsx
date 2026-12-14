@@ -1,3 +1,4 @@
+import { MAX_TITLE_LENGTH } from '../utils/todoValidation.js';
 
 function FilterInput({filterTerm, onFilterChange}) {
 
@@ -10,6 +11,7 @@ function FilterInput({filterTerm, onFilterChange}) {
                 value={filterTerm}
                 onChange={(e) => onFilterChange(e.target.value)}
                 placeholder="Search by title..."
+                maxLength={MAX_TITLE_LENGTH}
             />
         </div>
     )
