@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
+import styles from "./ProfilePage.module.css";
 
 function ProfilePage() {
     const [totalTodos, setTotalTodos] = useState(0);
@@ -56,7 +57,7 @@ function ProfilePage() {
     if (isLoading) {
         pageContent = <p>Loading stats...</p>;
     } else if (error) {
-        pageContent = <p role="alert">{error}</p>;
+        pageContent = <p className={styles.error} role="alert">{error}</p>;
     } else if (totalTodos > 0) {
         pageContent = (
             <div>
@@ -68,7 +69,7 @@ function ProfilePage() {
                 </section>
 
                 <section>
-                    <h4>Completion Percentage:</h4>
+                    <h3>Completion Percentage</h3>
                     <p>{Math.round((completedTodos / totalTodos) * 100)}%</p>
                 </section>
             </div>

@@ -119,3 +119,7 @@ h3 {
   font-size: var(--font-size-md);
 }
 
+/***** Links *****/
+a { 
+  color: var(--color-primary);
+}
