@@ -1,4 +1,3 @@
-import styles from "./App.module.css";
 import { Routes, Route } from 'react-router';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
@@ -8,6 +7,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import RequireAuth from './components/RequireAuth';
 import Header from "./layout/Header.jsx";
 import TodosPage from "./pages/TodosPage.jsx";
+import styles from "./App.module.css";
 
 function App() {
   return (

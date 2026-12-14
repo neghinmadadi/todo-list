@@ -1,6 +1,6 @@
-import styles from "./Navigation.module.css";
 import { NavLink } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
+import styles from "./Navigation.module.css";
 
 function Navigation() {
     const {isAuthenticated} = useAuth();

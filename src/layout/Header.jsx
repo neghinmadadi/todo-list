@@ -1,7 +1,7 @@
-import styles from "./Header.module.css";
 import { useAuth } from "../contexts/AuthContext";
 import Logoff from "../features/Logoff";
 import Navigation from "./Navigation";
+import styles from "./Header.module.css";
 
 function Header() {
     const {isAuthenticated} = useAuth();
