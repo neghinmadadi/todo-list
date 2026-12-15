@@ -51,7 +51,8 @@ function ProfilePage() {
                 setActiveTodos(data.tasks.filter(todo => !todo.isCompleted).length);
 
             } catch(error) {
-                setError(`Error loading statistics: ${error.message}`);
+                console.error(error);
+                setError("Couldn't load your statistics. Please try again later.");
             } finally {
                 setIsLoading(false);
             }

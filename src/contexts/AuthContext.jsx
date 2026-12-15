@@ -42,14 +42,14 @@ export function AuthProvider({ children }) {
                 // Failure: Return error
                 return {
                 success: false,
-                error: `Authentication failed: ${data?.message}`,
+                error: "Log in failed. Check your email and password and try again.",
                 };
             }
         } catch (error) {
             console.error(`Error during login: ${error.name} | ${error.message}`);
             return {
                 success: false,
-                error: "Network error during login",
+                error: "Couldn't reach the server. Check your connection and try again.",
             };
         }
     };

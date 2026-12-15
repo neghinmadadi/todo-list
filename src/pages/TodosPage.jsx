@@ -83,6 +83,7 @@ function TodosPage() {
           throw new Error(`Failed to fetch todos: ${response.status}`);
         }
       } catch (error) {
+        console.error(error);
         const isFilterError =
           debouncedFilterTerm !== "" ||
           sortBy !== initialTodoState.sortBy ||
@@ -91,8 +92,8 @@ function TodosPage() {
           type: TODO_ACTIONS.FETCH_ERROR,
           payload: {
             message: isFilterError
-              ? `Error filtering/sorting todos: ${error.message}`
-              : `Error fetching todos: ${error.message}`,
+              ? "Couldn't load todos with your current search or sort. Try again, or reset the filters."
+              : "Couldn't load your todos. Check your connection and try again.",
             isFilterError,
           },
         });
@@ -165,10 +166,11 @@ function TodosPage() {
         throw new Error(`Failed to add the new todo: ${response.status}`);
       }
     } catch (error) {
+      console.error(error);
       dispatch({
         type: TODO_ACTIONS.ADD_TODO_ERROR,
         payload: {
-          message: `Error: ${error.name} | ${error.message}`,
+          message: "Couldn't add your todo. Please try again.",
           tempId: tempTodo.id,
         },
       });
@@ -204,12 +206,13 @@ function TodosPage() {
         });
       }
     } catch (error) {
+      console.error(error);
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
         payload: {
           id,
           previousTodo,
-          message: `Error: ${error.name} | ${error.message}`,
+          message: "Couldn't mark the todo as complete. Please try again.",
         },
       });
     }
@@ -245,11 +248,12 @@ function TodosPage() {
         });
       }
     } catch (error) {
+      console.error(error);
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR,
         payload: {
           originalTodo,
-          message: `Error: ${error.name} | ${error.message}`,
+          message: "Couldn't save your changes. Please try again.",
         },
       });
     }
