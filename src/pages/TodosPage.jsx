@@ -113,9 +113,17 @@ function TodosPage() {
     setSearchParams(nextParams);
   };
 
+  // a new search or sort starts over at the first page
+  const resetToFirstPage = () => {
+    if (page !== 0) {
+      handlePageChange(0);
+    }
+  };
+
   // create a function to reset all the filters
   const handleResetFilters = () => {
     dispatch({ type: TODO_ACTIONS.RESET_FILTERS });
+    resetToFirstPage();
   };
 
   // create a handler for new filter term
@@ -124,6 +132,7 @@ function TodosPage() {
       type: TODO_ACTIONS.SET_FILTER,
       payload: { newTerm },
     });
+    resetToFirstPage();
   };
 
   async function addTodo(todoTitle) {
@@ -296,18 +305,20 @@ function TodosPage() {
         <SortBy
           sortBy={sortBy}
           sortDirection={sortDirection}
-          onSortByChange={(newSortBy) =>
+          onSortByChange={(newSortBy) => {
             dispatch({
               type: TODO_ACTIONS.SET_SORT,
               payload: { sortBy: newSortBy, sortDirection },
-            })
-          }
-          onSortDirectionChange={(newSortDirection) =>
+            });
+            resetToFirstPage();
+          }}
+          onSortDirectionChange={(newSortDirection) => {
             dispatch({
               type: TODO_ACTIONS.SET_SORT,
               payload: { sortBy, sortDirection: newSortDirection },
-            })
-          }
+            });
+            resetToFirstPage();
+          }}
         />
         <StatusFilter />
         <FilterInput
