@@ -1,6 +1,6 @@
 # Todo List
 
-A responsive, accessible todo app built with React. Log in to manage your own todos: add them, edit their titles, mark them complete, and sort, search and filter the list. A profile page shows your progress. Built as the final project of the Code the Dream React course.
+A responsive, accessible todo app built with React. Log in to manage your own todos: add them, edit their titles, mark them complete or not, and sort, search and filter the list. A profile page shows your progress. Built as the final project of the Code the Dream React course.
 
 ## Live Demo
 
@@ -9,7 +9,7 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 ## Features
 
 - **Log in** to see your own todos; the Todos and Profile pages are protected and redirect to the login page, then back to where you were going
-- **Add, edit and complete todos**, with instant (optimistic) updates that roll back if the server request fails
+- **Add, edit, complete and uncheck todos**, with instant (optimistic) updates that roll back if the server request fails
 - **Sort** by date created or title, ascending or descending (sorted on the server)
 - **Search as you type**, with a short delay (debounce) so the server isn't called on every keystroke
 - **Filter** by All, Active or Completed. The filter and page are stored in the URL, so a filtered view can be bookmarked
@@ -89,7 +89,7 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 
 ## Future Improvements
 
-- Delete todos, and uncheck completed todos (completing is currently one-way)
+- Delete todos
 - Keep users logged in after a page refresh (login state currently lives only in memory)
 - Natural sorting for titles that contain numbers ("11" before "100"), which needs a server-side change
 - Refresh the Next button right after adding todos past the page limit (it currently updates on the next fetch)

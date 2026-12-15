@@ -58,7 +58,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
             <input
               type="checkbox"
               className={styles.checkbox}
-              aria-label={`Mark ${todo.title} complete`}
+              aria-label={`Mark ${todo.title} ${todo.isCompleted ? "incomplete" : "complete"}`}
               checked={todo.isCompleted}
               onChange={() => onCompleteTodo(todo.id)}
             />

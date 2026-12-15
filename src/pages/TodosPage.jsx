@@ -193,12 +193,14 @@ function TodosPage() {
   }
 
   async function completeTodo(id) {
+    // toggles completion: checking completes a todo, unchecking reopens it
     // store the original todo for potential rollback
     const previousTodo = todoList.find((todo) => todo.id === id);
-    // optimistically update the todo as completed in the list
+    const nextIsCompleted = !previousTodo.isCompleted;
+    // optimistically show the new state before the server confirms it
     dispatch({
       type: TODO_ACTIONS.COMPLETE_TODO_START,
-      payload: { id },
+      payload: { id, isCompleted: nextIsCompleted },
     });
 
     try {
@@ -209,11 +211,11 @@ function TodosPage() {
           "X-CSRF-TOKEN": token,
         },
         credentials: "include",
-        body: JSON.stringify({ isCompleted: true }),
+        body: JSON.stringify({ isCompleted: nextIsCompleted }),
       });
       if (!response.ok) {
         throw new Error(
-          `Failed to update the task as completed: ${response.status}`,
+          `Failed to update the task's completion: ${response.status}`,
         );
       } else {
         dispatch({
@@ -227,7 +229,7 @@ function TodosPage() {
         payload: {
           id,
           previousTodo,
-          message: "Couldn't mark the todo as complete. Please try again.",
+          message: "Couldn't update the todo. Please try again.",
         },
       });
     }
