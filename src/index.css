@@ -112,6 +112,17 @@ select:focus {
   border-color: var(--color-primary);
 }
 
+/* Safari ignores padding and height on its built-in dropdowns, so
+   remove the native look and draw our own arrow from an SVG file. */
+select {
+  appearance: none;
+  background-image: url("./assets/select-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  background-size: 1rem;
+  padding-inline-end: 2.5rem;
+}
+
 /***** Headings *****/
 h2,
 h3 {
