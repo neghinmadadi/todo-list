@@ -26,6 +26,7 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 - **Vite 8**: development server, dev proxy for the API, and production build
 - **CSS Modules** with CSS custom properties (design tokens)
 - **ESLint** for code quality
+- **Prettier** for consistent code formatting
 - **Code the Dream tasks API** as the backend
 
 ## Screenshots
@@ -71,6 +72,8 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 | `npm run build` | Builds an optimized production version into the `dist` folder |
 | `npm run preview` | Serves the production build locally, to check it before deploying |
 | `npm run lint` | Runs ESLint on the project |
+| `npm run format` | Formats all files with Prettier |
+| `npm run format:check` | Lists files that aren't formatted, without changing them |
 
 ## Design Decisions
 
