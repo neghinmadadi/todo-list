@@ -115,7 +115,9 @@ export function todoReducer(state, action) {
         ...state,
         error: "",
         todoList: state.todoList.map((todo) =>
-          todo.id === action.payload.id ? { ...todo, isCompleted: true } : todo,
+          todo.id === action.payload.id
+            ? { ...todo, isCompleted: action.payload.isCompleted }
+            : todo,
         ),
       };
       return nextState;
