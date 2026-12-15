@@ -1,13 +1,11 @@
 .list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .empty {
-    color: var(--color-text-muted);
-    text-align: center;
-    padding-block: var(--space-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding-block: var(--space-sm);
 }
-
-

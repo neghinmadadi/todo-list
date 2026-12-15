@@ -6,7 +6,11 @@ import TodoForm from "../features/Todos/TodoForm.jsx";
 import SortBy from "../shared/SortBy.jsx";
 import useDebounce from "../utils/useDebounce.js";
 import FilterInput from "../shared/FilterInput.jsx";
-import { TODO_ACTIONS, initialTodoState, todoReducer } from "../reducers/todoReducer.js";
+import {
+  TODO_ACTIONS,
+  initialTodoState,
+  todoReducer,
+} from "../reducers/todoReducer.js";
 import { useAuth } from "../contexts/AuthContext.jsx";
 import styles from "./TodosPage.module.css";
 
@@ -27,12 +31,12 @@ function TodosPage() {
   const { token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const statusFilter = searchParams.get('status') || 'all';
-  const pageParam = parseInt(searchParams.get('page') ?? '0', 10);
-  const limitParam = parseInt(searchParams.get('limit') ?? '99', 10);
+  const statusFilter = searchParams.get("status") || "all";
+  const pageParam = parseInt(searchParams.get("page") ?? "0", 10);
+  const limitParam = parseInt(searchParams.get("limit") ?? "99", 10);
   const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0;
   const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99;
-  
+
   const [hasNext, setHasNext] = useState(false);
 
   useEffect(() => {
@@ -43,7 +47,7 @@ function TodosPage() {
         const paramsObject = {
           sortBy,
           sortDirection,
-          page: String(page+1),
+          page: String(page + 1),
           limit: String(limit),
         };
         if (debouncedFilterTerm) {
@@ -56,7 +60,10 @@ function TodosPage() {
           },
           credentials: "include",
         };
-        const response = await fetch(`/api/tasks?${params.toString()}`, options);
+        const response = await fetch(
+          `/api/tasks?${params.toString()}`,
+          options,
+        );
         if (response.ok) {
           const data = await response.json();
           const fetchedTodos = data.tasks.map(({ id, title, isCompleted }) => ({
@@ -72,9 +79,9 @@ function TodosPage() {
         } else if (response.status === 404) {
           // the API answers 404 (not 200 with an empty list) when no todos match,
           // so treat it as an empty result instead of an error
-          dispatch({ 
-            type: TODO_ACTIONS.FETCH_SUCCESS, 
-            payload: { todos: [] } 
+          dispatch({
+            type: TODO_ACTIONS.FETCH_SUCCESS,
+            payload: { todos: [] },
           });
           setHasNext(false);
         } else if (response.status === 401) {
@@ -109,8 +116,8 @@ function TodosPage() {
   const handlePageChange = (nextPage) => {
     const safePage = Math.max(0, nextPage);
     const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('page', String(safePage));
-    nextParams.set('limit', String(limit));
+    nextParams.set("page", String(safePage));
+    nextParams.set("limit", String(limit));
     setSearchParams(nextParams);
   };
 
@@ -295,11 +302,11 @@ function TodosPage() {
           </button>
         </div>
       )}
-      
+
       {isTodoListLoading && <p className={styles.loading}>Loading todos...</p>}
-      
+
       <TodoForm onAddTodo={addTodo} />
-      
+
       <div className={styles.controls}>
         <SortBy
           sortBy={sortBy}
@@ -337,24 +344,23 @@ function TodosPage() {
 
       <div className={styles.pagination}>
         <button
-          type='button'
+          type="button"
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 0}
         >
           Previous
         </button>
         <span>Page {page + 1}</span>
-        <button 
-          type='button' 
+        <button
+          type="button"
           onClick={() => handlePageChange(page + 1)}
           disabled={!hasNext}
         >
           Next
         </button>
-      </div>     
+      </div>
     </div>
   );
 }
 
 export default TodosPage;
-

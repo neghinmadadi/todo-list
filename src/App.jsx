@@ -1,10 +1,10 @@
-import { Routes, Route } from 'react-router';
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import LoginPage from './pages/LoginPage';
-import ProfilePage from './pages/ProfilePage';
-import NotFoundPage from './pages/NotFoundPage';
-import RequireAuth from './components/RequireAuth';
+import { Routes, Route } from "react-router";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
+import NotFoundPage from "./pages/NotFoundPage";
+import RequireAuth from "./components/RequireAuth";
 import Header from "./layout/Header.jsx";
 import TodosPage from "./pages/TodosPage.jsx";
 import styles from "./App.module.css";
@@ -15,11 +15,11 @@ function App() {
       <Header />
       <main className={styles.main}>
         <Routes>
-          <Route path='/' element={<HomePage />} />
-          <Route path='/about' element={<AboutPage />} />
-          <Route path='/login' element={<LoginPage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route
-            path='/todos'
+            path="/todos"
             element={
               <RequireAuth>
                 <TodosPage />
@@ -27,14 +27,14 @@ function App() {
             }
           />
           <Route
-            path='/profile'
+            path="/profile"
             element={
               <RequireAuth>
                 <ProfilePage />
               </RequireAuth>
             }
           />
-          <Route path='*' element={<NotFoundPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
     </>

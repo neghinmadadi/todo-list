@@ -2,6 +2,6 @@
 export const MAX_TITLE_LENGTH = 100;
 
 export function isValidTodoTitle(title) {
-    const trimmed = title.trim();
-    return trimmed !== "" && trimmed.length <= MAX_TITLE_LENGTH;
+  const trimmed = title.trim();
+  return trimmed !== "" && trimmed.length <= MAX_TITLE_LENGTH;
 }

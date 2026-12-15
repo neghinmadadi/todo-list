@@ -31,8 +31,8 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 
 ## Screenshots
 
-| Desktop | Mobile |
-| --- | --- |
+| Desktop                                                         | Mobile                                                       |
+| --------------------------------------------------------------- | ------------------------------------------------------------ |
 | ![Todos page on a desktop screen](docs/screenshots/desktop.png) | ![Todos page on a phone screen](docs/screenshots/mobile.png) |
 
 ## Getting Started
@@ -66,14 +66,14 @@ _Not deployed yet. The link will go here once the app is live on Vercel._
 
 ## Available Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Starts the Vite development server with live code updates and the `/api` proxy |
-| `npm run build` | Builds an optimized production version into the `dist` folder |
-| `npm run preview` | Serves the production build locally, to check it before deploying |
-| `npm run lint` | Runs ESLint on the project |
-| `npm run format` | Formats all files with Prettier |
-| `npm run format:check` | Lists files that aren't formatted, without changing them |
+| Command                | What it does                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`          | Starts the Vite development server with live code updates and the `/api` proxy |
+| `npm run build`        | Builds an optimized production version into the `dist` folder                  |
+| `npm run preview`      | Serves the production build locally, to check it before deploying              |
+| `npm run lint`         | Runs ESLint on the project                                                     |
+| `npm run format`       | Formats all files with Prettier                                                |
+| `npm run format:check` | Lists files that aren't formatted, without changing them                       |
 
 ## Design Decisions
 
