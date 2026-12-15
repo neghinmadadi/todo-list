@@ -1,0 +1,58 @@
+/***** Page layout *****/
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/***** Error banners *****/
+.errorBanner {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius);
+  padding: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.errorBanner p {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+/***** Controls row (sort, status, search) *****/
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.controls > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1 1 8rem;
+}
+
+.controls select,
+.controls input {
+  width: 100%;
+}
+
+/***** Status messages *****/
+.loading {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/***** Pagination *****/
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
