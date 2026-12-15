@@ -5,7 +5,7 @@ import styles from "./TodoList.module.css";
 
 function TodoList({todoList, onCompleteTodo, onUpdateTodo, dataVersion, statusFilter, searchTerm}) {
     
-    // create a memoized filteredTodoList based on status
+    // recompute only when todos, the status filter or dataVersion change
     const filteredTodoList = useMemo(() => {
         const filterTodos = () => {
             if (statusFilter === 'active') {

@@ -84,6 +84,7 @@ function TodosPage() {
         }
       } catch (error) {
         console.error(error);
+        // set a specific message and reset options when error is connected to sort or search
         const isFilterError =
           debouncedFilterTerm !== "" ||
           sortBy !== initialTodoState.sortBy ||
@@ -120,13 +121,11 @@ function TodosPage() {
     }
   };
 
-  // create a function to reset all the filters
   const handleResetFilters = () => {
     dispatch({ type: TODO_ACTIONS.RESET_FILTERS });
     resetToFirstPage();
   };
 
-  // create a handler for new filter term
   const handleFilterChange = (newTerm) => {
     dispatch({
       type: TODO_ACTIONS.SET_FILTER,
@@ -161,7 +160,7 @@ function TodosPage() {
         }),
       });
       if (response.ok) {
-        // create the verified todo
+        // replace the temp id with the server's copy (the real id)
         const verifiedTodo = await response.json();
 
         dispatch({

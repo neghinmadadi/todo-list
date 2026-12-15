@@ -12,7 +12,8 @@ function ProfilePage() {
 
     const {token, name} = useAuth();
 
-    // fetch todos
+    // fetch all tasks to compute the stats
+    // rerun if the user logs in again
     useEffect(() => {
         async function fetchTodoStats() {
             if (!token) return;
@@ -61,7 +62,6 @@ function ProfilePage() {
         fetchTodoStats();
     }, [token]);
 
-    // create content based on states
     let pageContent;
     if (isLoading) {
         pageContent = <p>Loading stats...</p>;

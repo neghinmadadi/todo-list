@@ -36,6 +36,7 @@ export const initialTodoState = {
     sortBy: 'createdAt',
     sortDirection: 'desc',
     filterTerm: '',
+    // TodoList's useMemo depends on dataVersion so the cached list is rebuilt after every change (it goes up by 1 after each successful add/complete/update)
     dataVersion: 0
 };
 

@@ -49,8 +49,6 @@ function LoginPage() {
         <div className={styles.page}>
             <h2>Log in</h2>
             <form className={styles.form} onSubmit={handleSubmit}>
-                
-                {/* display authentication error if exists */}
                 {authError && <div role='alert' className={styles.error}>{authError}</div>}
 
                 <div className={styles.field}>
